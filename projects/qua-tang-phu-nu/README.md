@@ -19,7 +19,7 @@ Mở thử: mở `index.html` bằng trình duyệt (chạy được cả khi m�
 
 ## Nhờ Claude cập nhật xu hướng và hàng hoá
 
-Repo có sẵn skill `.claude/skills/cap-nhat-qua-tang`. Trong Claude Code mở repo này, chỉ cần nói:
+Dự án có sẵn skill `projects/qua-tang-phu-nu/.claude/skills/cap-nhat-qua-tang` (để riêng trong thư mục dự án, không lẫn vào bộ skill mà repo phát hành). Trong Claude Code mở repo này, chỉ cần nói:
 
 - "Cập nhật quà tặng" hoặc `/cap-nhat-qua-tang`: nghiên cứu xu hướng trên TikTok, Threads,
   Facebook, báo/blog; ghi `data/trends.json`; thêm sản phẩm Shopee mới; xoá hàng đã gỡ;
