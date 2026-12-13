@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tặng Gì Cho Nàng – Tư vấn quà tặng phụ nữ theo dịp lễ</title>
+  <meta name="description" content="Gợi ý quà tặng phụ nữ cho 8/3, 20/10, Valentine, Giáng sinh, Tết, sinh nhật: chọn theo dịp, người nhận và ngân sách, kèm sản phẩm Shopee giá đang bán.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#goi-y">Bỏ qua tới gợi ý quà</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        Tặng Gì Cho Nàng
+      </a>
+      <nav class="topnav" aria-label="Chính">
+        <a href="#xu-huong">Xu hướng</a>
+        <a href="#goi-y">Gợi ý quà</a>
+        <a href="#bi-quyet">Bí quyết tặng quà</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow" id="upcoming"></p>
+        <h1>Chọn đúng món quà,<br><em>chạm đúng trái tim nàng</em></h1>
+        <p class="lead">Chọn dịp lễ, người nhận và ngân sách. Chúng tôi gợi ý loại quà phù hợp, lời khuyên khi chọn và sản phẩm Shopee giá đang bán.</p>
+
+        <form class="finder" id="finder" aria-label="Bộ lọc gợi ý quà">
+          <fieldset>
+            <legend>Dịp lễ</legend>
+            <div class="chips" id="f-occasion"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Tặng ai</legend>
+            <div class="chips" id="f-recipient"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Ngân sách</legend>
+            <div class="chips" id="f-budget"></div>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+    <section class="wrap trends" id="xu-huong" hidden>
+      <div class="results-head">
+        <h2>Xu hướng quà đang hot</h2>
+        <p class="muted" id="trends-updated"></p>
+      </div>
+      <p class="trends__summary" id="trends-summary"></p>
+      <div class="trends__grid" id="trends-list"></div>
+    </section>
+
+    <section class="wrap" id="goi-y" aria-live="polite">
+      <div class="occasion-tip" id="occasion-tip" hidden></div>
+      <div class="results-head">
+        <h2 id="results-title">Gợi ý quà</h2>
+        <p class="muted" id="results-count"></p>
+      </div>
+      <div id="results"></div>
+    </section>
+
+    <section class="wrap guide" id="bi-quyet">
+      <h2>Bí quyết tặng quà để nàng nhớ mãi</h2>
+      <div class="guide__grid">
+        <article>
+          <h3>Lắng nghe trước khi mua</h3>
+          <p>Món quà tốt nhất thường là thứ cô ấy từng buột miệng nhắc tới. Ghi chú lại mỗi lần nàng nói "thích cái này".</p>
+        </article>
+        <article>
+          <h3>Gói quà và tấm thiệp</h3>
+          <p>Vài dòng viết tay về một kỷ niệm cụ thể đáng giá hơn món quà đắt tiền. Chọn sản phẩm có hộp quà sẵn để tiết kiệm thời gian.</p>
+        </article>
+        <article>
+          <h3>Đặt sớm trước ngày lễ</h3>
+          <p>Shopee thường quá tải dịp 8/3, 20/10, Valentine. Đặt trước 5–7 ngày và chọn shop gần để kịp giao.</p>
+        </article>
+        <article>
+          <h3>Chọn shop uy tín</h3>
+          <p>Ưu tiên Shopee Mall, shop yêu thích, đánh giá từ 4.7 sao và nhiều lượt bán. Đọc đánh giá có ảnh thật trước khi mua.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>Công khai:</strong> Trang có sử dụng link tiếp thị liên kết (affiliate) của Shopee. Khi bạn mua qua link, chúng tôi có thể nhận hoa hồng nhỏ, giá bạn trả không đổi.</p>
+      <p class="muted" id="updated"></p>
+    </div>
+  </footer>
+
+  <script src="data/catalog.js"></script>
+  <script src="data/products.js"></script>
+  <script src="data/trends.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
