@@ -1,6 +1,6 @@
 // File sinh tự động bởi tools/shopee_sync.py. Đừng sửa tay.
 window.PRODUCTS = {
- "updatedAt": "2026-12-13T18:45:14+00:00",
+ "updatedAt": "2026-12-13T18:50:06+00:00",
  "source": "seed",
  "items": [
   {
@@ -16,6 +16,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -31,6 +32,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -46,6 +48,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -61,6 +64,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -76,6 +80,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -91,6 +96,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -106,6 +112,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -121,6 +128,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -136,6 +144,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -151,6 +160,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -166,6 +176,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -181,6 +192,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -196,6 +208,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -211,6 +224,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -226,6 +240,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -241,6 +256,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -256,6 +272,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -271,6 +288,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -286,6 +304,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -301,6 +320,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -316,6 +336,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -331,6 +352,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -346,6 +368,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -361,6 +384,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -376,6 +400,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -391,6 +416,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -406,6 +432,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -421,6 +448,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -436,6 +464,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   },
   {
@@ -451,6 +480,7 @@ window.PRODUCTS = {
    "shop": null,
    "sold": null,
    "rating": null,
+   "note": null,
    "pinned": true
   }
  ]

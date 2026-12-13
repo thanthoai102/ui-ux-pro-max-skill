@@ -12,9 +12,30 @@ Mở thử: mở `index.html` bằng trình duyệt (chạy được cả khi m�
 |---|---|
 | `index.html`, `assets/` | Giao diện |
 | `data/catalog.js` | Nội dung tư vấn: dịp lễ, người nhận, ngân sách, 10 loại quà (lời khuyên, mẹo, từ khoá Shopee) |
+| `data/trends.json` | Xu hướng quà hiện tại kèm nguồn (hiện ở mục "Xu hướng quà đang hot") |
 | `data/seed.json` | 30 sản phẩm Shopee được chọn sẵn (ghim), mỗi loại quà 3 món |
 | `data/products.js` | Dữ liệu trang đang hiển thị (sinh tự động, đừng sửa tay) |
 | `tools/shopee_sync.py` | Lấy giá thật + tạo link affiliate (Python 3, không cần cài thêm gì) |
+
+## Nhờ Claude cập nhật xu hướng và hàng hoá
+
+Repo có sẵn skill `.claude/skills/cap-nhat-qua-tang`. Trong Claude Code mở repo này, chỉ cần nói:
+
+- "Cập nhật quà tặng" hoặc `/cap-nhat-qua-tang`: nghiên cứu xu hướng trên TikTok, Threads,
+  Facebook, báo/blog; ghi `data/trends.json`; thêm sản phẩm Shopee mới; xoá hàng đã gỡ;
+  cập nhật giá + link; kiểm tra trang và mở PR.
+- "Xem xu hướng quà 8/3 cho mẹ", "Chỉ xoá hàng đã gỡ"... để giới hạn phạm vi.
+
+Các lệnh skill dùng (cũng chạy tay được):
+
+```bash
+python3 tools/shopee_sync.py add --category nuoc-hoa --url "<link shopee>" --name "Tên" --note "vì sao chọn"
+python3 tools/shopee_sync.py remove <itemId> --reason "đã gỡ khỏi Shopee"
+python3 tools/shopee_sync.py check --prune    # tự tìm và xoá hàng đã bị gỡ (cần khoá API)
+python3 tools/shopee_sync.py list
+```
+
+Hàng bị xoá được ghi lại trong `data/removed.json`.
 
 ## Gắn link affiliate và giá thật
 

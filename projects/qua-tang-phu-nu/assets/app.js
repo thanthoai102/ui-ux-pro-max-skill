@@ -3,6 +3,9 @@
 
   var C = window.CATALOG;
   var P = window.PRODUCTS || { items: [] };
+  var T = window.TRENDS || { items: [] };
+  var trendCats = {};
+  T.items.forEach(function (t) { if (t.category) trendCats[t.category] = true; });
 
   // Biểu tượng SVG nét (phong cách Lucide), không dùng emoji.
   var ICONS = {
@@ -128,6 +131,8 @@
         (!bud || c.budgets.indexOf(bud.id) > -1);
     });
 
+    cats.sort(function (a, b) { return (trendCats[b.id] ? 1 : 0) - (trendCats[a.id] ? 1 : 0); });
+
     var parts = [];
     if (occ) parts.push(occ.name);
     if (rec) parts.push("tặng " + rec.name.toLowerCase());
@@ -151,9 +156,9 @@
       }).slice(0, 8);
 
       var search = "https://shopee.vn/search?keyword=" + encodeURIComponent(c.keyword);
-      return '<section class="cat" id="cat-' + c.id + '">' +
+      return '<section class="cat' + (trendCats[c.id] ? " cat--trend" : "") + '" id="cat-' + c.id + '">' +
         '<div class="cat__head"><div class="cat__icon">' + icon(c.icon) + "</div><div>" +
-        "<h3>" + esc(c.name) + "</h3>" +
+        "<h3>" + esc(c.name) + (trendCats[c.id] ? '<span class="cat__trend">Đang hot</span>' : "") + "</h3>" +
         '<p class="cat__advice">' + esc(c.advice) + "</p>" +
         '<ul class="cat__tips">' + c.tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
         "</div></div>" +
@@ -170,5 +175,41 @@
       "Giá cập nhật lúc " + d.toLocaleString("vi-VN") + ". Giá và khuyến mãi trên Shopee có thể thay đổi; vui lòng kiểm tra giá cuối cùng khi đặt hàng.";
   }
 
+  function renderTrends() {
+    if (!T.items.length) return;
+    document.getElementById("xu-huong").hidden = false;
+    document.getElementById("trends-summary").textContent = T.summary || "";
+    if (T.updatedAt) document.getElementById("trends-updated").textContent =
+      "Cập nhật " + new Date(T.updatedAt).toLocaleDateString("vi-VN");
+    document.getElementById("trends-list").innerHTML = T.items.map(function (t) {
+      var cat = byId(C.categories, t.category);
+      var src = (t.sources || []).map(function (u, i) {
+        var host = ""; try { host = new URL(u).hostname.replace(/^www\./, ""); } catch (e) { host = "nguồn " + (i + 1); }
+        return '<a href="' + esc(u) + '" target="_blank" rel="nofollow noopener">' + esc(host) + "</a>";
+      }).join(", ");
+      return '<article class="trend"><span class="trend__badge">Xu hướng</span>' +
+        "<h3>" + esc(t.title) + "</h3><p>" + esc(t.summary) + "</p>" +
+        '<div class="trend__foot">' +
+        (cat ? '<button type="button" data-cat="' + esc(cat.id) + '">Xem ' + esc(cat.name.toLowerCase()) + " →</button>" : "<span></span>") +
+        (src ? '<span class="trend__src">Nguồn: ' + src + "</span>" : "") +
+        "</div></article>";
+    }).join("");
+    document.getElementById("trends-list").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-cat]");
+      if (!b) return;
+      // bỏ lọc để chắc chắn loại quà này hiện ra, rồi cuộn tới
+      ["occasion", "recipient", "budget"].forEach(function (k) {
+        state[k] = "all";
+        var r = document.querySelector('input[name="' + k + '"][value="all"]');
+        if (r) r.checked = true;
+      });
+      history.replaceState(null, "", "#" + new URLSearchParams(state).toString());
+      render();
+      var el = document.getElementById("cat-" + b.dataset.cat);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  renderTrends();
   render();
 })();

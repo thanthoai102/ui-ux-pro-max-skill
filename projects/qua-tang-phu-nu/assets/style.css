@@ -76,7 +76,7 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--wine-ink); line-height:
 .results-head h2 { font-size: 1.7rem; margin: 0; }
 .results-head p { margin: 0; }
 
-.cat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px; }
+.cat { scroll-margin-top: 80px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px; }
 .cat__head { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; }
 .cat__icon { width: 52px; height: 52px; border-radius: 14px; background: var(--rose-100); display: grid; place-items: center; }
 .cat__icon svg { width: 26px; height: 26px; stroke: var(--rose-600); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -104,6 +104,21 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--wine-ink); line-height:
 .more-link { display: inline-block; margin-top: 14px; font-weight: 600; font-size: .92rem; }
 
 .empty { text-align: center; padding: 40px 20px; background: #fff; border: 1px dashed var(--rose-200); border-radius: var(--radius); }
+
+/* trends */
+.trends { padding: 40px 0 0; scroll-margin-top: 72px; }
+.trends h2 { font-size: 1.7rem; margin: 0; }
+.trends__summary { margin: 0 0 18px; max-width: 75ch; }
+.trends__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.trend { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+.trend__badge { align-self: flex-start; font-size: .75rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--gold); background: #fdf3e3; padding: 3px 10px; border-radius: 999px; }
+.trend h3 { font-size: 1.08rem; margin: 0; }
+.trend p { margin: 0; font-size: .93rem; color: var(--muted); }
+.trend__foot { margin-top: auto; display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; flex-wrap: wrap; }
+.trend__foot button { font: inherit; font-weight: 600; color: var(--wine); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.trend__src a { color: var(--muted); }
+.cat--trend { border-color: var(--gold); }
+.cat__trend { display: inline-block; margin-left: 8px; font-family: var(--font-body); font-size: .72rem; font-weight: 600; vertical-align: middle; color: var(--gold); background: #fdf3e3; padding: 2px 8px; border-radius: 999px; }
 
 /* guide */
 .guide { padding: 48px 0 56px; scroll-margin-top: 72px; }

@@ -20,6 +20,7 @@
         Tặng Gì Cho Nàng
       </a>
       <nav class="topnav" aria-label="Chính">
+        <a href="#xu-huong">Xu hướng</a>
         <a href="#goi-y">Gợi ý quà</a>
         <a href="#bi-quyet">Bí quyết tặng quà</a>
       </nav>
@@ -48,6 +49,15 @@
           </fieldset>
         </form>
       </div>
+    </section>
+
+    <section class="wrap trends" id="xu-huong" hidden>
+      <div class="results-head">
+        <h2>Xu hướng quà đang hot</h2>
+        <p class="muted" id="trends-updated"></p>
+      </div>
+      <p class="trends__summary" id="trends-summary"></p>
+      <div class="trends__grid" id="trends-list"></div>
     </section>
 
     <section class="wrap" id="goi-y" aria-live="polite">
@@ -91,6 +101,7 @@
 
   <script src="data/catalog.js"></script>
   <script src="data/products.js"></script>
+  <script src="data/trends.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
