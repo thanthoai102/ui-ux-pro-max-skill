@@ -1,0 +1,66 @@
+name: Qua tang phu nu - cap nhat gia va dang trang
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 7h sáng giờ Việt Nam
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["projects/qua-tang-phu-nu/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: qua-tang-phu-nu
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+      SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+    defaults:
+      run:
+        working-directory: projects/qua-tang-phu-nu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lấy giá + link affiliate từ Shopee
+        if: ${{ env.SHOPEE_APP_ID != '' }}
+        run: python3 tools/shopee_sync.py api --short-links
+
+      - name: Lưu dữ liệu mới
+        run: |
+          if ! git diff --quiet -- data/products.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+            git add data/products.js
+            git commit -m "chore(qua-tang): cập nhật giá Shopee"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+        continue-on-error: true
+        id: pages
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outcome == 'success'
+        with:
+          path: projects/qua-tang-phu-nu
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
